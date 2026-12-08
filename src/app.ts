@@ -3,6 +3,7 @@ import express from 'express';
 import helmet from 'helmet';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sessionMiddleware } from './config/session.js';
 
 import healthRoutes from './routes/health.routes.js';
 
@@ -20,6 +21,8 @@ app.use(helmet({
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use(sessionMiddleware);
 
 app.use(express.static(path.join(__dirname, '../public')));
 
