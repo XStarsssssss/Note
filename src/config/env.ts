@@ -24,3 +24,4 @@ if (!result.success) {
 }
 
 export const env = result.data;
+SESSION_SECRET: z.string().min(32),
