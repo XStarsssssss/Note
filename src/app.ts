@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sessionMiddleware } from './config/session.js';
+import authRoutes from './routes/auth.routes.js';
 
 import healthRoutes from './routes/health.routes.js';
 
@@ -33,6 +34,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/health', healthRoutes);
+app.use('/auth', authRoutes);
 
 app.use((req, res) => {
   res.status(404).send('Page Not Found');

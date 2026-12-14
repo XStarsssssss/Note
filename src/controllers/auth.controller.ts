@@ -83,4 +83,26 @@ export async function login(req: Request , res: Response , next: NextFunction): 
         next(error);
     }
 }
+
+export function logout(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void {
+  req.session.destroy((error) => {
+    if (error) {
+      next(error);
+      return;
+    }
+
+    res.clearCookie('g12studyhub.sid');
+
+    res.status(200).json({
+      success: true,
+      message: 'Logout successful',
+      redirectTo: '/auth/login',
+    });
+  });
+}
+
     
