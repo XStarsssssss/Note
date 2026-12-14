@@ -5,8 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sessionMiddleware } from './config/session.js';
 import authRoutes from './routes/auth.routes.js';
-
 import healthRoutes from './routes/health.routes.js';
+import dashboardRoutes from './routes/dashboard.routes.js';
 
 const app = express();
 
@@ -33,8 +33,9 @@ app.get('/', (req, res) => {
   });
 });
 
-app.use('/health', healthRoutes);
 app.use('/auth', authRoutes);
+app.use('/dashboard', dashboardRoutes);
+app.use('/health', healthRoutes);
 
 app.use((req, res) => {
   res.status(404).send('Page Not Found');
