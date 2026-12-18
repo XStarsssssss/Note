@@ -26,6 +26,7 @@ export async function register(
         error: 'Please check your registration information.',
         full_name: req.body.full_name ?? '',
         email: req.body.email ?? '',
+        layout: false,
       });
       return;
     }
@@ -60,6 +61,7 @@ export async function register(
         error: error.message,
         full_name: req.body.full_name ?? '',
         email: req.body.email ?? '',
+        layout: false,
       });
       return;
     }
@@ -82,6 +84,7 @@ export async function login(
         title: 'Login - G12 Study Hub',
         error: 'Please enter a valid email and password.',
         email: req.body.email ?? '',
+        layout: false,
       });
       return;
     }
@@ -118,6 +121,7 @@ export async function login(
         title: 'Login - G12 Study Hub',
         error: error.message,
         email: req.body.email ?? '',
+        layout: false,
       });
       return;
     }

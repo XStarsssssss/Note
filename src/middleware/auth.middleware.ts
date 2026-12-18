@@ -40,7 +40,6 @@ export async function requireAuth(
     }
 
     res.locals.user = user;
-
     next();
 
   } catch (error) {

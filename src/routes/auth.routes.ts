@@ -14,9 +14,9 @@ router.get('/login', (req, res) => {
     title: 'Login - G12 Study Hub',
     error: null,
     email: '',
+    layout: false,
   });
 });
-
 
 router.get('/register', (req, res) => {
   res.render('auth/register', {
@@ -24,14 +24,12 @@ router.get('/register', (req, res) => {
     error: null,
     full_name: '',
     email: '',
+    layout: false,
   });
 });
-
-
 
 router.post('/register', register);
 router.post('/login', login);
 router.post('/logout', logout);
-
 
 export default router;
