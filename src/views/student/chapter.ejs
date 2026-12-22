@@ -1,0 +1,28 @@
+
+<div class="browse-header">
+    <div>
+        <h2><%= collection.title %></h2>
+        <p>
+            <%= collection.description || 'Explore chapters in this collection.' %>
+        </p>
+
+        <p class="collection-meta">
+            <%= collection.grade_name %> · <%= collection.subject_name %>
+        </p>
+    </div>
+</div>
+
+<div class="collections-section">
+    <h4>Chapters</h4>
+
+    <div id="chaptersContainer">
+        <div class="empty-state">
+            <h5>Loading Chapters...</h5>
+            <p>Please wait while chapters are loading.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.currentCollectionId = <%= collection.id %>;
+</script>

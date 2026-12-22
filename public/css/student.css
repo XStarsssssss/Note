@@ -632,11 +632,19 @@ button:focus-visible {
     color: #1e293b;
 }
 
-.collection-card p {
-    color: #64748b;
+.collection-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.collection-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #6366f1;
     font-size: 14px;
-    margin-bottom: 0;
-    line-height: 1.6;
+    font-weight: 600;
 }
 
 .empty-state {
